@@ -1,5 +1,5 @@
-date: 2026-12-08T14:04:49Z
-commit: a42f40c
+date: 2026-12-08T15:31:29Z
+commit: 4bd5265
 verilator: Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
 yosys: Yosys 0.33 (git sha1 2584903a060)
 make: GNU Make 4.3
