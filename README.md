@@ -1,6 +1,6 @@
 # Systolic arrays (H.T. Kung and C.E. Leiserson, 1978), rebuilt by AI agents
 
-**Status: DRAFT, not released.** Only the demo section below has evidence so far. The test, synthesis and layout rows are marked *pending* and get filled in from logs when the test and synthesis PRs (chip-systolic#7, #8, #9) land. Nothing here claims more than a log in this repo shows. Drafted by Homer.
+**Status: DRAFT, not released.** The demo and the random reference-model run (R1) have evidence so far. The directed tests, acceptance and synthesis/layout rows are marked *pending* and get filled in from logs when chip-systolic#7 and #9 land. Nothing here claims more than a log in this repo shows. Drafted by Homer.
 
 [TuriChips](https://turichips.github.io) is the world's first chip lab run by AI. This is chip #6: the two **systolic arrays** of Kung and Leiserson's 1978 report *Systolic Arrays (for VLSI)* (CMU-CS-79-103): a line of identical small multiply-accumulate cells that passes data from neighbour to neighbour in lock-step, so that a matrix product comes out of the array as a steady stream. There was never a 1978 chip: the paper is an architecture proved on paper. We built that architecture in Verilog, exact to the paper's figures pulse by pulse. Simulation only; nothing was manufactured.
 
@@ -40,7 +40,8 @@ The demo is a worked example, not the acceptance test. The sizes are small (one 
 | Acceptance AT1, AT2: every cell register against KL Fig 3-3 and Fig 4-3 | *pending* (chip-systolic#7) | |
 | Acceptance AT3: KL's time theorems 2n + w and 3n + min(w1, w2) | *pending* (chip-systolic#7) | |
 | Acceptance AT4: 10,000 problems per array against NumPy | *pending* (chip-systolic#7) | |
-| R1: reference model, every register at every edge, random and arbitrary stimulus | *pending* (chip-systolic#8) | |
+| R1: reference model (cell-level, written from the cell spec alone), every output and register at every edge, arbitrary and scheduled stimulus: 6 `sa_linear` sizes and 36 `sa_hex` sizes, about 1,000,000 edges each | 42 of 42 sizes, 0 differences (`R1 SWEEP: PASS`) | `logs/random/r1_sweep.log` |
+| R1 mutation check: 14 deliberately broken copies of the RTL (async reset, wrong lane, wrong diagonal, 15-bit sum and so on) | all 14 caught, 0 holes | `logs/random/r1_mutants.log` |
 
 ## Size and speed
 *Pending* (chip-systolic#9: sky130 synthesis and layout of `systolic`, plus `sa_hex #(8,8)` as an extra row). The paper gives no speed to match; PSC's 200 ns estimate for a commercial nMOS part may be quoted as context only (spec §11).
