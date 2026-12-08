@@ -1,0 +1,1649 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_liberty -lib /tmp/tmp.TlJs2pIVse/f.lib; read_verilog rtl/control/sa_hex.v rtl/datapath/ips_cell.v;  chparam -set W1 8 sa_hex; chparam -set W2 8 sa_hex;
+   hierarchy -check -top sa_hex; proc; flatten; opt; wreduce; alumacc; opt; memory -nomap -nordff; memory_map; opt -full; techmap; opt -fast;
+   dfflegalize -cell $_DFF_P_ 01 -cell $_DLATCH_P_ x;
+   dfflibmap -liberty /tmp/tmp.TlJs2pIVse/f.lib; abc -D 10000 -liberty /tmp/tmp.TlJs2pIVse/f.lib; opt_clean -purge; check -assert;
+   tee -o synth/logs/sa_hex#8,8.stat.txt stat -liberty /tmp/tmp.TlJs2pIVse/f.lib; rename -top mapped_top; write_verilog -noattr -noexpr /tmp/tmp.TlJs2pIVse/sa_hex#8,8.v' --
+
+1. Executing Liberty frontend: /tmp/tmp.TlJs2pIVse/f.lib
+Imported 364 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: rtl/control/sa_hex.v
+Parsing Verilog input from `rtl/control/sa_hex.v' to AST representation.
+Generating RTLIL representation for module `\sa_hex'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/datapath/ips_cell.v
+Parsing Verilog input from `rtl/datapath/ips_cell.v' to AST representation.
+Generating RTLIL representation for module `\ips_cell'.
+Successfully finished Verilog frontend.
+Parameter \W1 = 8
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_hex'.
+Parameter \W1 = 8
+Generating RTLIL representation for module `$paramod\sa_hex\W1=32'00000000000000000000000000001000'.
+Parameter \W2 = 8
+
+5. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_hex'.
+Parameter \W2 = 8
+Generating RTLIL representation for module `$paramod\sa_hex\W2=32'00000000000000000000000000001000'.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \sa_hex
+Used module:     \ips_cell
+
+6.2. Analyzing design hierarchy..
+Top module:  \sa_hex
+Used module:     \ips_cell
+Removed 0 unused modules.
+
+7. Executing PROC pass (convert processes to netlists).
+
+7.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/datapath/ips_cell.v:22$3 in module ips_cell.
+Removed a total of 0 dead cases.
+
+7.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 192 assignments to connections.
+
+7.4. Executing PROC_INIT pass (extract init attributes).
+
+7.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+7.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ips_cell.$proc$rtl/datapath/ips_cell.v:22$3'.
+     1/3: $0\rc[15:0]
+     2/3: $0\rb[7:0]
+     3/3: $0\ra[7:0]
+Creating decoders for process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+
+7.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\sa_hex.\a_o[0]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[1]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[2]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[3]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[4]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[5]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[6]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[7]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[8]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[9]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[10]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[11]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[12]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[13]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[14]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[15]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[0]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[1]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[2]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[3]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[4]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[5]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[6]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[7]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[8]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[9]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[10]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[11]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[12]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[13]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[14]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[15]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[0]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[1]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[2]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[3]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[4]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[5]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[6]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[7]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[8]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[9]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[10]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[11]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[12]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[13]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[14]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[15]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[16]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[17]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[18]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[19]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[20]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[21]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[22]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[23]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[24]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[25]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[26]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[27]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[28]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[29]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[30]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[31]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[16]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[17]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[18]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[19]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[20]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[21]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[22]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[23]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[24]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[25]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[26]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[27]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[28]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[29]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[30]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[31]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[16]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[17]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[18]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[19]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[20]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[21]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[22]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[23]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[24]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[25]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[26]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[27]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[28]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[29]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[30]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[31]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[32]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[33]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[34]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[35]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[36]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[37]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[38]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[39]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[40]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[41]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[42]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[43]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[44]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[45]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[46]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[47]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[48]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[49]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[50]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[51]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[52]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[53]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[54]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[55]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[56]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[57]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[58]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[59]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[60]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[61]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[62]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\a_o[63]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[32]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[33]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[34]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[35]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[36]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[37]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[38]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[39]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[40]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[41]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[42]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[43]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[44]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[45]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[46]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[47]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[48]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[49]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[50]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[51]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[52]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[53]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[54]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[55]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[56]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[57]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[58]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[59]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[60]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[61]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[62]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\b_o[63]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[32]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[33]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[34]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[35]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[36]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[37]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[38]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[39]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[40]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[41]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[42]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[43]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[44]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[45]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[46]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[47]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[48]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[49]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[50]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[51]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[52]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[53]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[54]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[55]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[56]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[57]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[58]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[59]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[60]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[61]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[62]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+No latch inferred for signal `\sa_hex.\c_o[63]' from process `\sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+
+7.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ips_cell.\ra' using process `\ips_cell.$proc$rtl/datapath/ips_cell.v:22$3'.
+  created $dff cell `$procdff$303' with positive edge clock.
+Creating register for signal `\ips_cell.\rb' using process `\ips_cell.$proc$rtl/datapath/ips_cell.v:22$3'.
+  created $dff cell `$procdff$304' with positive edge clock.
+Creating register for signal `\ips_cell.\rc' using process `\ips_cell.$proc$rtl/datapath/ips_cell.v:22$3'.
+  created $dff cell `$procdff$305' with positive edge clock.
+
+7.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\ips_cell.$proc$rtl/datapath/ips_cell.v:22$3'.
+Removing empty process `ips_cell.$proc$rtl/datapath/ips_cell.v:22$3'.
+Removing empty process `sa_hex.$proc$rtl/control/sa_hex.v:0$293'.
+Cleaned up 1 empty switch.
+
+7.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ips_cell.
+Optimizing module sa_hex.
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module ips_cell.
+<suppressed ~64 debug messages>
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sa_hex.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sa_hex'.
+Removed a total of 0 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sa_hex..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~192 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sa_hex.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sa_hex'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\g_u[7].g_v[7].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[7].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[7].g_v[7].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[7].g_v[7].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[7].g_v[7].u_cell.b_in, Q = \g_u[7].g_v[7].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[7].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[7].g_v[7].u_cell.a_in, Q = \g_u[7].g_v[7].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[6].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[7].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[7].g_v[6].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[7].g_v[6].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[7].g_v[6].u_cell.b_in, Q = \g_u[7].g_v[6].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[6].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[7].g_v[6].u_cell.a_in, Q = \g_u[7].g_v[6].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[5].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[7].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[7].g_v[5].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[7].g_v[5].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[7].g_v[5].u_cell.b_in, Q = \g_u[7].g_v[5].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[5].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[7].g_v[5].u_cell.a_in, Q = \g_u[7].g_v[5].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[4].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[7].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[7].g_v[4].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[7].g_v[4].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[7].g_v[4].u_cell.b_in, Q = \g_u[7].g_v[4].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[4].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[7].g_v[4].u_cell.a_in, Q = \g_u[7].g_v[4].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[3].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[7].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[7].g_v[3].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[7].g_v[3].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[7].g_v[3].u_cell.b_in, Q = \g_u[7].g_v[3].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[3].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[7].g_v[3].u_cell.a_in, Q = \g_u[7].g_v[3].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[2].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[7].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[7].g_v[2].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[7].g_v[2].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[7].g_v[2].u_cell.b_in, Q = \g_u[7].g_v[2].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[2].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[7].g_v[2].u_cell.a_in, Q = \g_u[7].g_v[2].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[1].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[7].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[7].g_v[1].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[7].g_v[1].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[7].g_v[1].u_cell.b_in, Q = \g_u[7].g_v[1].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[1].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[7].g_v[1].u_cell.a_in, Q = \g_u[7].g_v[1].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[0].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[7].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[7].g_v[0].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[7].g_v[0].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[7].g_v[0].u_cell.b_in, Q = \g_u[7].g_v[0].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[7].g_v[0].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[7].g_v[0].u_cell.a_in, Q = \g_u[7].g_v[0].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[7].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[6].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[6].g_v[7].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[6].g_v[7].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[6].g_v[7].u_cell.b_in, Q = \g_u[6].g_v[7].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[7].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[6].g_v[7].u_cell.a_in, Q = \g_u[6].g_v[7].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[6].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[6].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[6].g_v[6].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[6].g_v[6].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[6].g_v[6].u_cell.b_in, Q = \g_u[6].g_v[6].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[6].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[6].g_v[6].u_cell.a_in, Q = \g_u[6].g_v[6].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[5].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[6].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[6].g_v[5].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[6].g_v[5].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[6].g_v[5].u_cell.b_in, Q = \g_u[6].g_v[5].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[5].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[6].g_v[5].u_cell.a_in, Q = \g_u[6].g_v[5].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[4].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[6].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[6].g_v[4].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[6].g_v[4].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[6].g_v[4].u_cell.b_in, Q = \g_u[6].g_v[4].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[4].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[6].g_v[4].u_cell.a_in, Q = \g_u[6].g_v[4].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[3].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[6].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[6].g_v[3].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[6].g_v[3].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[6].g_v[3].u_cell.b_in, Q = \g_u[6].g_v[3].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[3].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[6].g_v[3].u_cell.a_in, Q = \g_u[6].g_v[3].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[2].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[6].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[6].g_v[2].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[6].g_v[2].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[6].g_v[2].u_cell.b_in, Q = \g_u[6].g_v[2].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[2].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[6].g_v[2].u_cell.a_in, Q = \g_u[6].g_v[2].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[1].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[6].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[6].g_v[1].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[6].g_v[1].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[6].g_v[1].u_cell.b_in, Q = \g_u[6].g_v[1].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[1].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[6].g_v[1].u_cell.a_in, Q = \g_u[6].g_v[1].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[0].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[6].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[6].g_v[0].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[6].g_v[0].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[6].g_v[0].u_cell.b_in, Q = \g_u[6].g_v[0].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[6].g_v[0].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[6].g_v[0].u_cell.a_in, Q = \g_u[6].g_v[0].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[7].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[5].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[5].g_v[7].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[5].g_v[7].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[5].g_v[7].u_cell.b_in, Q = \g_u[5].g_v[7].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[7].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[5].g_v[7].u_cell.a_in, Q = \g_u[5].g_v[7].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[6].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[5].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[5].g_v[6].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[5].g_v[6].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[5].g_v[6].u_cell.b_in, Q = \g_u[5].g_v[6].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[6].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[5].g_v[6].u_cell.a_in, Q = \g_u[5].g_v[6].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[5].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[5].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[5].g_v[5].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[5].g_v[5].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[5].g_v[5].u_cell.b_in, Q = \g_u[5].g_v[5].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[5].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[5].g_v[5].u_cell.a_in, Q = \g_u[5].g_v[5].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[4].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[5].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[5].g_v[4].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[5].g_v[4].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[5].g_v[4].u_cell.b_in, Q = \g_u[5].g_v[4].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[4].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[5].g_v[4].u_cell.a_in, Q = \g_u[5].g_v[4].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[3].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[5].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[5].g_v[3].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[5].g_v[3].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[5].g_v[3].u_cell.b_in, Q = \g_u[5].g_v[3].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[3].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[5].g_v[3].u_cell.a_in, Q = \g_u[5].g_v[3].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[2].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[5].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[5].g_v[2].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[5].g_v[2].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[5].g_v[2].u_cell.b_in, Q = \g_u[5].g_v[2].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[2].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[5].g_v[2].u_cell.a_in, Q = \g_u[5].g_v[2].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[1].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[5].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[5].g_v[1].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[5].g_v[1].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[5].g_v[1].u_cell.b_in, Q = \g_u[5].g_v[1].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[1].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[5].g_v[1].u_cell.a_in, Q = \g_u[5].g_v[1].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[0].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[5].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[5].g_v[0].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[5].g_v[0].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[5].g_v[0].u_cell.b_in, Q = \g_u[5].g_v[0].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[5].g_v[0].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[5].g_v[0].u_cell.a_in, Q = \g_u[5].g_v[0].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[7].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[4].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[4].g_v[7].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[4].g_v[7].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[4].g_v[7].u_cell.b_in, Q = \g_u[4].g_v[7].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[7].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[4].g_v[7].u_cell.a_in, Q = \g_u[4].g_v[7].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[6].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[4].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[4].g_v[6].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[4].g_v[6].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[4].g_v[6].u_cell.b_in, Q = \g_u[4].g_v[6].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[6].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[4].g_v[6].u_cell.a_in, Q = \g_u[4].g_v[6].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[5].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[4].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[4].g_v[5].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[4].g_v[5].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[4].g_v[5].u_cell.b_in, Q = \g_u[4].g_v[5].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[5].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[4].g_v[5].u_cell.a_in, Q = \g_u[4].g_v[5].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[4].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[4].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[4].g_v[4].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[4].g_v[4].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[4].g_v[4].u_cell.b_in, Q = \g_u[4].g_v[4].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[4].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[4].g_v[4].u_cell.a_in, Q = \g_u[4].g_v[4].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[3].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[4].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[4].g_v[3].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[4].g_v[3].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[4].g_v[3].u_cell.b_in, Q = \g_u[4].g_v[3].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[3].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[4].g_v[3].u_cell.a_in, Q = \g_u[4].g_v[3].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[2].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[4].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[4].g_v[2].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[4].g_v[2].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[4].g_v[2].u_cell.b_in, Q = \g_u[4].g_v[2].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[2].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[4].g_v[2].u_cell.a_in, Q = \g_u[4].g_v[2].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[1].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[4].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[4].g_v[1].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[4].g_v[1].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[4].g_v[1].u_cell.b_in, Q = \g_u[4].g_v[1].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[1].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[4].g_v[1].u_cell.a_in, Q = \g_u[4].g_v[1].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[0].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[4].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[4].g_v[0].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[4].g_v[0].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[4].g_v[0].u_cell.b_in, Q = \g_u[4].g_v[0].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[4].g_v[0].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[4].g_v[0].u_cell.a_in, Q = \g_u[4].g_v[0].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[7].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[3].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[3].g_v[7].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[3].g_v[7].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[3].g_v[7].u_cell.b_in, Q = \g_u[3].g_v[7].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[7].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[3].g_v[7].u_cell.a_in, Q = \g_u[3].g_v[7].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[6].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[3].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[3].g_v[6].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[3].g_v[6].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[3].g_v[6].u_cell.b_in, Q = \g_u[3].g_v[6].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[6].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[3].g_v[6].u_cell.a_in, Q = \g_u[3].g_v[6].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[5].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[3].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[3].g_v[5].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[3].g_v[5].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[3].g_v[5].u_cell.b_in, Q = \g_u[3].g_v[5].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[5].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[3].g_v[5].u_cell.a_in, Q = \g_u[3].g_v[5].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[4].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[3].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[3].g_v[4].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[3].g_v[4].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[3].g_v[4].u_cell.b_in, Q = \g_u[3].g_v[4].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[4].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[3].g_v[4].u_cell.a_in, Q = \g_u[3].g_v[4].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[3].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[3].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[3].g_v[3].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[3].g_v[3].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[3].g_v[3].u_cell.b_in, Q = \g_u[3].g_v[3].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[3].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[3].g_v[3].u_cell.a_in, Q = \g_u[3].g_v[3].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[2].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[3].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[3].g_v[2].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[3].g_v[2].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[3].g_v[2].u_cell.b_in, Q = \g_u[3].g_v[2].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[2].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[3].g_v[2].u_cell.a_in, Q = \g_u[3].g_v[2].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[1].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[3].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[3].g_v[1].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[3].g_v[1].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[3].g_v[1].u_cell.b_in, Q = \g_u[3].g_v[1].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[1].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[3].g_v[1].u_cell.a_in, Q = \g_u[3].g_v[1].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[0].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[3].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[3].g_v[0].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[3].g_v[0].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[3].g_v[0].u_cell.b_in, Q = \g_u[3].g_v[0].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[3].g_v[0].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[3].g_v[0].u_cell.a_in, Q = \g_u[3].g_v[0].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[7].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[2].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[2].g_v[7].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[2].g_v[7].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[2].g_v[7].u_cell.b_in, Q = \g_u[2].g_v[7].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[7].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[2].g_v[7].u_cell.a_in, Q = \g_u[2].g_v[7].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[6].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[2].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[2].g_v[6].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[2].g_v[6].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[2].g_v[6].u_cell.b_in, Q = \g_u[2].g_v[6].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[6].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[2].g_v[6].u_cell.a_in, Q = \g_u[2].g_v[6].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[5].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[2].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[2].g_v[5].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[2].g_v[5].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[2].g_v[5].u_cell.b_in, Q = \g_u[2].g_v[5].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[5].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[2].g_v[5].u_cell.a_in, Q = \g_u[2].g_v[5].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[4].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[2].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[2].g_v[4].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[2].g_v[4].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[2].g_v[4].u_cell.b_in, Q = \g_u[2].g_v[4].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[4].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[2].g_v[4].u_cell.a_in, Q = \g_u[2].g_v[4].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[3].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[2].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[2].g_v[3].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[2].g_v[3].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[2].g_v[3].u_cell.b_in, Q = \g_u[2].g_v[3].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[3].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[2].g_v[3].u_cell.a_in, Q = \g_u[2].g_v[3].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[2].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[2].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[2].g_v[2].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[2].g_v[2].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[2].g_v[2].u_cell.b_in, Q = \g_u[2].g_v[2].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[2].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[2].g_v[2].u_cell.a_in, Q = \g_u[2].g_v[2].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[1].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[2].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[2].g_v[1].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[2].g_v[1].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[2].g_v[1].u_cell.b_in, Q = \g_u[2].g_v[1].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[1].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[2].g_v[1].u_cell.a_in, Q = \g_u[2].g_v[1].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[0].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[2].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[2].g_v[0].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[2].g_v[0].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[2].g_v[0].u_cell.b_in, Q = \g_u[2].g_v[0].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[2].g_v[0].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[2].g_v[0].u_cell.a_in, Q = \g_u[2].g_v[0].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[7].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[1].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[1].g_v[7].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[1].g_v[7].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[1].g_v[7].u_cell.b_in, Q = \g_u[1].g_v[7].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[7].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[1].g_v[7].u_cell.a_in, Q = \g_u[1].g_v[7].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[6].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[1].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[1].g_v[6].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[1].g_v[6].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[1].g_v[6].u_cell.b_in, Q = \g_u[1].g_v[6].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[6].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[1].g_v[6].u_cell.a_in, Q = \g_u[1].g_v[6].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[5].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[1].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[1].g_v[5].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[1].g_v[5].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[1].g_v[5].u_cell.b_in, Q = \g_u[1].g_v[5].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[5].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[1].g_v[5].u_cell.a_in, Q = \g_u[1].g_v[5].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[4].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[1].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[1].g_v[4].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[1].g_v[4].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[1].g_v[4].u_cell.b_in, Q = \g_u[1].g_v[4].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[4].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[1].g_v[4].u_cell.a_in, Q = \g_u[1].g_v[4].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[3].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[1].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[1].g_v[3].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[1].g_v[3].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[1].g_v[3].u_cell.b_in, Q = \g_u[1].g_v[3].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[3].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[1].g_v[3].u_cell.a_in, Q = \g_u[1].g_v[3].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[2].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[1].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[1].g_v[2].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[1].g_v[2].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[1].g_v[2].u_cell.b_in, Q = \g_u[1].g_v[2].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[2].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[1].g_v[2].u_cell.a_in, Q = \g_u[1].g_v[2].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[1].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[1].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[1].g_v[1].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[1].g_v[1].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[1].g_v[1].u_cell.b_in, Q = \g_u[1].g_v[1].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[1].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[1].g_v[1].u_cell.a_in, Q = \g_u[1].g_v[1].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[0].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[1].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[1].g_v[0].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[1].g_v[0].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[1].g_v[0].u_cell.b_in, Q = \g_u[1].g_v[0].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[1].g_v[0].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[1].g_v[0].u_cell.a_in, Q = \g_u[1].g_v[0].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[7].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[0].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[0].g_v[7].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[0].g_v[7].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[0].g_v[7].u_cell.b_in, Q = \g_u[0].g_v[7].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[7].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[0].g_v[7].u_cell.a_in, Q = \g_u[0].g_v[7].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[6].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[0].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[0].g_v[6].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[0].g_v[6].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[0].g_v[6].u_cell.b_in, Q = \g_u[0].g_v[6].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[6].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[0].g_v[6].u_cell.a_in, Q = \g_u[0].g_v[6].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[5].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[0].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[0].g_v[5].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[0].g_v[5].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[0].g_v[5].u_cell.b_in, Q = \g_u[0].g_v[5].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[5].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[0].g_v[5].u_cell.a_in, Q = \g_u[0].g_v[5].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[4].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[0].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[0].g_v[4].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[0].g_v[4].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[0].g_v[4].u_cell.b_in, Q = \g_u[0].g_v[4].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[4].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[0].g_v[4].u_cell.a_in, Q = \g_u[0].g_v[4].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[3].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[0].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[0].g_v[3].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[0].g_v[3].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[0].g_v[3].u_cell.b_in, Q = \g_u[0].g_v[3].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[3].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[0].g_v[3].u_cell.a_in, Q = \g_u[0].g_v[3].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[2].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[0].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[0].g_v[2].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[0].g_v[2].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[0].g_v[2].u_cell.b_in, Q = \g_u[0].g_v[2].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[2].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[0].g_v[2].u_cell.a_in, Q = \g_u[0].g_v[2].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[1].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[0].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[0].g_v[1].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[0].g_v[1].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[0].g_v[1].u_cell.b_in, Q = \g_u[0].g_v[1].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[1].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[0].g_v[1].u_cell.a_in, Q = \g_u[0].g_v[1].u_cell.ra, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[0].u_cell.$procdff$305 ($dff) from module sa_hex (D = $flatten\g_u[0].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2_Y, Q = \g_u[0].g_v[0].u_cell.rc, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\g_u[0].g_v[0].u_cell.$procdff$304 ($dff) from module sa_hex (D = \g_u[0].g_v[0].u_cell.b_in, Q = \g_u[0].g_v[0].u_cell.rb, rval = 8'00000000).
+Adding SRST signal on $flatten\g_u[0].g_v[0].u_cell.$procdff$303 ($dff) from module sa_hex (D = \g_u[0].g_v[0].u_cell.a_in, Q = \g_u[0].g_v[0].u_cell.ra, rval = 8'00000000).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sa_hex..
+Removed 192 unused cells and 1088 unused wires.
+<suppressed ~193 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sa_hex.
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sa_hex..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sa_hex.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sa_hex'.
+Removed a total of 0 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sa_hex..
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sa_hex.
+
+9.16. Finished OPT passes. (There is nothing left to do.)
+
+10. Executing WREDUCE pass (reducing word size of cells).
+
+11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module sa_hex:
+  creating $macc model for $flatten\g_u[0].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[0].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[0].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[0].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[0].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[0].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[0].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[0].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[0].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[0].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[0].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[0].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[0].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[0].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[0].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[0].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[1].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[1].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[1].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[1].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[1].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[1].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[1].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[1].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[1].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[1].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[1].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[1].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[1].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[1].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[1].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[1].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[2].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[2].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[2].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[2].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[2].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[2].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[2].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[2].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[2].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[2].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[2].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[2].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[2].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[2].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[2].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[2].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[3].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[3].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[3].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[3].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[3].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[3].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[3].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[3].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[3].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[3].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[3].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[3].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[3].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[3].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[3].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[3].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[4].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[4].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[4].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[4].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[4].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[4].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[4].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[4].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[4].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[4].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[4].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[4].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[4].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[4].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[4].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[4].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[5].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[5].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[5].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[5].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[5].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[5].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[5].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[5].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[5].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[5].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[5].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[5].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[5].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[5].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[5].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[5].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[6].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[6].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[6].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[6].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[6].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[6].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[6].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[6].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[6].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[6].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[6].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[6].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[6].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[6].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[6].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[6].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[7].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[7].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[7].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[7].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[7].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[7].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[7].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[7].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[7].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[7].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[7].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[7].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[7].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[7].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  creating $macc model for $flatten\g_u[7].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2 ($add).
+  creating $macc model for $flatten\g_u[7].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 ($mul).
+  merging $macc model for $flatten\g_u[7].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[7].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[7].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[7].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[7].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[7].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[7].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[7].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[7].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[7].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[7].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[7].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[7].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[7].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[7].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[7].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[6].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[6].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[6].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[6].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[6].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[6].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[6].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[6].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[6].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[6].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[6].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[6].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[6].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[6].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[6].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[6].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[5].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[5].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[5].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[5].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[5].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[5].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[5].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[5].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[5].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[5].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[5].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[5].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[5].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[5].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[5].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[5].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[4].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[4].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[4].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[4].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[4].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[4].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[4].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[4].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[4].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[4].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[4].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[4].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[4].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[4].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[4].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[4].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[3].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[3].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[3].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[3].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[3].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[3].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[3].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[3].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[3].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[3].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[3].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[3].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[3].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[3].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[3].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[3].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[2].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[2].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[2].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[2].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[2].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[2].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[2].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[2].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[2].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[2].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[2].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[2].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[2].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[2].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[2].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[2].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[1].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[1].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[1].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[1].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[1].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[1].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[1].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[1].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[1].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[1].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[1].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[1].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[1].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[1].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[1].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[1].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[0].g_v[7].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[0].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[0].g_v[6].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[0].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[0].g_v[5].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[0].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[0].g_v[4].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[0].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[0].g_v[3].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[0].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[0].g_v[2].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[0].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[0].g_v[1].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[0].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  merging $macc model for $flatten\g_u[0].g_v[0].u_cell.$mul$rtl/datapath/ips_cell.v:19$1 into $flatten\g_u[0].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2.
+  creating $macc cell for $flatten\g_u[6].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$498
+  creating $macc cell for $flatten\g_u[3].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$499
+  creating $macc cell for $flatten\g_u[5].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$500
+  creating $macc cell for $flatten\g_u[3].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$501
+  creating $macc cell for $flatten\g_u[6].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$502
+  creating $macc cell for $flatten\g_u[3].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$503
+  creating $macc cell for $flatten\g_u[4].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$504
+  creating $macc cell for $flatten\g_u[3].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$505
+  creating $macc cell for $flatten\g_u[6].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$506
+  creating $macc cell for $flatten\g_u[3].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$507
+  creating $macc cell for $flatten\g_u[5].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$508
+  creating $macc cell for $flatten\g_u[3].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$509
+  creating $macc cell for $flatten\g_u[6].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$510
+  creating $macc cell for $flatten\g_u[3].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$511
+  creating $macc cell for $flatten\g_u[4].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$512
+  creating $macc cell for $flatten\g_u[3].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$513
+  creating $macc cell for $flatten\g_u[6].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$514
+  creating $macc cell for $flatten\g_u[2].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$515
+  creating $macc cell for $flatten\g_u[5].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$516
+  creating $macc cell for $flatten\g_u[2].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$517
+  creating $macc cell for $flatten\g_u[6].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$518
+  creating $macc cell for $flatten\g_u[2].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$519
+  creating $macc cell for $flatten\g_u[4].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$520
+  creating $macc cell for $flatten\g_u[2].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$521
+  creating $macc cell for $flatten\g_u[6].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$522
+  creating $macc cell for $flatten\g_u[2].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$523
+  creating $macc cell for $flatten\g_u[5].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$524
+  creating $macc cell for $flatten\g_u[2].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$525
+  creating $macc cell for $flatten\g_u[6].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$526
+  creating $macc cell for $flatten\g_u[2].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$527
+  creating $macc cell for $flatten\g_u[4].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$528
+  creating $macc cell for $flatten\g_u[2].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$529
+  creating $macc cell for $flatten\g_u[7].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$530
+  creating $macc cell for $flatten\g_u[1].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$531
+  creating $macc cell for $flatten\g_u[5].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$532
+  creating $macc cell for $flatten\g_u[1].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$533
+  creating $macc cell for $flatten\g_u[7].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$534
+  creating $macc cell for $flatten\g_u[1].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$535
+  creating $macc cell for $flatten\g_u[4].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$536
+  creating $macc cell for $flatten\g_u[1].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$537
+  creating $macc cell for $flatten\g_u[7].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$538
+  creating $macc cell for $flatten\g_u[1].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$539
+  creating $macc cell for $flatten\g_u[5].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$540
+  creating $macc cell for $flatten\g_u[1].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$541
+  creating $macc cell for $flatten\g_u[7].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$542
+  creating $macc cell for $flatten\g_u[1].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$543
+  creating $macc cell for $flatten\g_u[4].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$544
+  creating $macc cell for $flatten\g_u[1].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$545
+  creating $macc cell for $flatten\g_u[7].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$546
+  creating $macc cell for $flatten\g_u[0].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$547
+  creating $macc cell for $flatten\g_u[5].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$548
+  creating $macc cell for $flatten\g_u[0].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$549
+  creating $macc cell for $flatten\g_u[7].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$550
+  creating $macc cell for $flatten\g_u[0].g_v[5].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$551
+  creating $macc cell for $flatten\g_u[4].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$552
+  creating $macc cell for $flatten\g_u[0].g_v[4].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$553
+  creating $macc cell for $flatten\g_u[7].g_v[6].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$554
+  creating $macc cell for $flatten\g_u[0].g_v[3].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$555
+  creating $macc cell for $flatten\g_u[5].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$556
+  creating $macc cell for $flatten\g_u[0].g_v[2].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$557
+  creating $macc cell for $flatten\g_u[7].g_v[7].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$558
+  creating $macc cell for $flatten\g_u[0].g_v[1].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$559
+  creating $macc cell for $flatten\g_u[4].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$560
+  creating $macc cell for $flatten\g_u[0].g_v[0].u_cell.$add$rtl/datapath/ips_cell.v:20$2: $auto$alumacc.cc:365:replace_macc$561
+  created 0 $alu and 64 $macc cells.
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sa_hex.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sa_hex'.
+Removed a total of 0 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sa_hex..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sa_hex.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sa_hex'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sa_hex..
+Removed 64 unused cells and 64 unused wires.
+<suppressed ~128 debug messages>
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sa_hex.
+
+12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sa_hex..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sa_hex.
+Performed a total of 0 changes.
+
+12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sa_hex'.
+Removed a total of 0 cells.
+
+12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sa_hex..
+
+12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sa_hex.
+
+12.16. Finished OPT passes. (There is nothing left to do.)
+
+13. Executing MEMORY pass.
+
+13.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+13.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+13.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+13.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+13.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sa_hex..
+
+13.6. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+13.7. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+13.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sa_hex..
+
+13.9. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+14. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+15. Executing OPT pass (performing simple optimizations).
+
+15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sa_hex.
+
+15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sa_hex'.
+Removed a total of 0 cells.
+
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sa_hex..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sa_hex.
+Performed a total of 0 changes.
+
+15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sa_hex'.
+Removed a total of 0 cells.
+
+15.6. Executing OPT_SHARE pass.
+
+15.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sa_hex..
+
+15.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sa_hex.
+
+15.10. Finished OPT passes. (There is nothing left to do.)
+
+16. Executing TECHMAP pass (map to technology primitives).
+
+16.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+16.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper maccmap for cells of type $macc.
+  add \g_u[1].g_v[2].u_cell.rc (16 bits, signed)
+  add \g_u[0].g_v[0].u_cell.ra * \b_in [15:8] (8x8 bits, signed)
+  add \g_u[1].g_v[4].u_cell.rc (16 bits, signed)
+  add \g_u[0].g_v[2].u_cell.ra * \b_in [31:24] (8x8 bits, signed)
+  add \g_u[1].g_v[6].u_cell.rc (16 bits, signed)
+  add \g_u[0].g_v[4].u_cell.ra * \b_in [47:40] (8x8 bits, signed)
+  add \c_in [15:0] (16 bits, signed)
+  add \g_u[0].g_v[6].u_cell.ra * \b_in [63:56] (8x8 bits, signed)
+  add \g_u[2].g_v[2].u_cell.rc (16 bits, signed)
+  add \g_u[1].g_v[0].u_cell.ra * \g_u[0].g_v[1].u_cell.rb (8x8 bits, signed)
+  add \g_u[2].g_v[4].u_cell.rc (16 bits, signed)
+  add \g_u[1].g_v[2].u_cell.ra * \g_u[0].g_v[3].u_cell.rb (8x8 bits, signed)
+  add \g_u[2].g_v[6].u_cell.rc (16 bits, signed)
+  add \g_u[1].g_v[4].u_cell.ra * \g_u[0].g_v[5].u_cell.rb (8x8 bits, signed)
+  add \c_in [31:16] (16 bits, signed)
+  add \g_u[1].g_v[6].u_cell.ra * \g_u[0].g_v[7].u_cell.rb (8x8 bits, signed)
+  add \g_u[3].g_v[2].u_cell.rc (16 bits, signed)
+  add \g_u[2].g_v[0].u_cell.ra * \g_u[1].g_v[1].u_cell.rb (8x8 bits, signed)
+  add \g_u[3].g_v[4].u_cell.rc (16 bits, signed)
+  add \g_u[2].g_v[2].u_cell.ra * \g_u[1].g_v[3].u_cell.rb (8x8 bits, signed)
+  add \g_u[3].g_v[6].u_cell.rc (16 bits, signed)
+  add \g_u[2].g_v[4].u_cell.ra * \g_u[1].g_v[5].u_cell.rb (8x8 bits, signed)
+  add \c_in [47:32] (16 bits, signed)
+  add \g_u[2].g_v[6].u_cell.ra * \g_u[1].g_v[7].u_cell.rb (8x8 bits, signed)
+  add \g_u[4].g_v[2].u_cell.rc (16 bits, signed)
+  add \g_u[3].g_v[0].u_cell.ra * \g_u[2].g_v[1].u_cell.rb (8x8 bits, signed)
+  add \g_u[4].g_v[4].u_cell.rc (16 bits, signed)
+  add \g_u[3].g_v[2].u_cell.ra * \g_u[2].g_v[3].u_cell.rb (8x8 bits, signed)
+  add \g_u[4].g_v[6].u_cell.rc (16 bits, signed)
+  add \g_u[3].g_v[4].u_cell.ra * \g_u[2].g_v[5].u_cell.rb (8x8 bits, signed)
+  add \c_in [63:48] (16 bits, signed)
+  add \g_u[3].g_v[6].u_cell.ra * \g_u[2].g_v[7].u_cell.rb (8x8 bits, signed)
+  add \g_u[1].g_v[7].u_cell.rc (16 bits, signed)
+  add \g_u[0].g_v[5].u_cell.ra * \b_in [55:48] (8x8 bits, signed)
+  add \g_u[2].g_v[7].u_cell.rc (16 bits, signed)
+  add \g_u[1].g_v[5].u_cell.ra * \g_u[0].g_v[6].u_cell.rb (8x8 bits, signed)
+  add \g_u[3].g_v[7].u_cell.rc (16 bits, signed)
+  add \g_u[2].g_v[5].u_cell.ra * \g_u[1].g_v[6].u_cell.rb (8x8 bits, signed)
+  add \g_u[4].g_v[7].u_cell.rc (16 bits, signed)
+  add \g_u[3].g_v[5].u_cell.ra * \g_u[2].g_v[6].u_cell.rb (8x8 bits, signed)
+  add \g_u[4].g_v[3].u_cell.rc (16 bits, signed)
+  add \g_u[3].g_v[1].u_cell.ra * \g_u[2].g_v[2].u_cell.rb (8x8 bits, signed)
+  add \g_u[2].g_v[3].u_cell.rc (16 bits, signed)
+  add \g_u[1].g_v[1].u_cell.ra * \g_u[0].g_v[2].u_cell.rb (8x8 bits, signed)
+  add \g_u[3].g_v[3].u_cell.rc (16 bits, signed)
+  add \g_u[2].g_v[1].u_cell.ra * \g_u[1].g_v[2].u_cell.rb (8x8 bits, signed)
+  add \g_u[1].g_v[3].u_cell.rc (16 bits, signed)
+  add \g_u[0].g_v[1].u_cell.ra * \b_in [23:16] (8x8 bits, signed)
+  add \g_u[4].g_v[5].u_cell.rc (16 bits, signed)
+  add \g_u[3].g_v[3].u_cell.ra * \g_u[2].g_v[4].u_cell.rb (8x8 bits, signed)
+  add \g_u[4].g_v[1].u_cell.rc (16 bits, signed)
+  add \a_in [31:24] * \g_u[2].g_v[0].u_cell.rb (8x8 bits, signed)
+  add \g_u[3].g_v[5].u_cell.rc (16 bits, signed)
+  add \g_u[2].g_v[3].u_cell.ra * \g_u[1].g_v[4].u_cell.rb (8x8 bits, signed)
+  add \g_u[3].g_v[1].u_cell.rc (16 bits, signed)
+  add \a_in [23:16] * \g_u[1].g_v[0].u_cell.rb (8x8 bits, signed)
+  add \g_u[2].g_v[5].u_cell.rc (16 bits, signed)
+  add \g_u[1].g_v[3].u_cell.ra * \g_u[0].g_v[4].u_cell.rb (8x8 bits, signed)
+  add \g_u[2].g_v[1].u_cell.rc (16 bits, signed)
+  add \a_in [15:8] * \g_u[0].g_v[0].u_cell.rb (8x8 bits, signed)
+  add \g_u[1].g_v[5].u_cell.rc (16 bits, signed)
+  add \g_u[0].g_v[3].u_cell.ra * \b_in [39:32] (8x8 bits, signed)
+  add \g_u[1].g_v[1].u_cell.rc (16 bits, signed)
+  add \a_in [7:0] * \b_in [7:0] (8x8 bits, signed)
+  add \g_u[6].g_v[5].u_cell.rc (16 bits, signed)
+  add \g_u[5].g_v[3].u_cell.ra * \g_u[4].g_v[4].u_cell.rb (8x8 bits, signed)
+  add \g_u[7].g_v[2].u_cell.rc (16 bits, signed)
+  add \g_u[6].g_v[0].u_cell.ra * \g_u[5].g_v[1].u_cell.rb (8x8 bits, signed)
+  add \c_in [79:64] (16 bits, signed)
+  add \g_u[4].g_v[6].u_cell.ra * \g_u[3].g_v[7].u_cell.rb (8x8 bits, signed)
+  add \g_u[7].g_v[3].u_cell.rc (16 bits, signed)
+  add \g_u[6].g_v[1].u_cell.ra * \g_u[5].g_v[2].u_cell.rb (8x8 bits, signed)
+  add \g_u[6].g_v[4].u_cell.rc (16 bits, signed)
+  add \g_u[5].g_v[2].u_cell.ra * \g_u[4].g_v[3].u_cell.rb (8x8 bits, signed)
+  add \g_u[7].g_v[4].u_cell.rc (16 bits, signed)
+  add \g_u[6].g_v[2].u_cell.ra * \g_u[5].g_v[3].u_cell.rb (8x8 bits, signed)
+  add \g_u[5].g_v[7].u_cell.rc (16 bits, signed)
+  add \g_u[4].g_v[5].u_cell.ra * \g_u[3].g_v[6].u_cell.rb (8x8 bits, signed)
+  add \g_u[7].g_v[5].u_cell.rc (16 bits, signed)
+  add \g_u[6].g_v[3].u_cell.ra * \g_u[5].g_v[4].u_cell.rb (8x8 bits, signed)
+  add \g_u[6].g_v[6].u_cell.rc (16 bits, signed)
+  add \g_u[5].g_v[4].u_cell.ra * \g_u[4].g_v[5].u_cell.rb (8x8 bits, signed)
+  add \g_u[7].g_v[6].u_cell.rc (16 bits, signed)
+  add \g_u[6].g_v[4].u_cell.ra * \g_u[5].g_v[5].u_cell.rb (8x8 bits, signed)
+  add \g_u[5].g_v[6].u_cell.rc (16 bits, signed)
+  add \g_u[4].g_v[4].u_cell.ra * \g_u[3].g_v[5].u_cell.rb (8x8 bits, signed)
+  add \g_u[7].g_v[7].u_cell.rc (16 bits, signed)
+  add \g_u[6].g_v[5].u_cell.ra * \g_u[5].g_v[6].u_cell.rb (8x8 bits, signed)
+  add \g_u[6].g_v[2].u_cell.rc (16 bits, signed)
+  add \g_u[5].g_v[0].u_cell.ra * \g_u[4].g_v[1].u_cell.rb (8x8 bits, signed)
+  add \c_in [111:96] (16 bits, signed)
+  add \g_u[6].g_v[6].u_cell.ra * \g_u[5].g_v[7].u_cell.rb (8x8 bits, signed)
+  add \g_u[5].g_v[5].u_cell.rc (16 bits, signed)
+  add \g_u[4].g_v[3].u_cell.ra * \g_u[3].g_v[4].u_cell.rb (8x8 bits, signed)
+  add \c_in [239:224] (16 bits, signed)
+  add \a_in [63:56] * \g_u[6].g_v[0].u_cell.rb (8x8 bits, signed)
+  add \g_u[6].g_v[7].u_cell.rc (16 bits, signed)
+  add \g_u[5].g_v[5].u_cell.ra * \g_u[4].g_v[6].u_cell.rb (8x8 bits, signed)
+  add \c_in [223:208] (16 bits, signed)
+  add \g_u[7].g_v[0].u_cell.ra * \g_u[6].g_v[1].u_cell.rb (8x8 bits, signed)
+  add \g_u[5].g_v[4].u_cell.rc (16 bits, signed)
+  add \g_u[4].g_v[2].u_cell.ra * \g_u[3].g_v[3].u_cell.rb (8x8 bits, signed)
+  add \c_in [207:192] (16 bits, signed)
+  add \g_u[7].g_v[1].u_cell.ra * \g_u[6].g_v[2].u_cell.rb (8x8 bits, signed)
+  add \g_u[6].g_v[3].u_cell.rc (16 bits, signed)
+  add \g_u[5].g_v[1].u_cell.ra * \g_u[4].g_v[2].u_cell.rb (8x8 bits, signed)
+  add \c_in [191:176] (16 bits, signed)
+  add \g_u[7].g_v[2].u_cell.ra * \g_u[6].g_v[3].u_cell.rb (8x8 bits, signed)
+  add \g_u[5].g_v[3].u_cell.rc (16 bits, signed)
+  add \g_u[4].g_v[1].u_cell.ra * \g_u[3].g_v[2].u_cell.rb (8x8 bits, signed)
+  add \c_in [175:160] (16 bits, signed)
+  add \g_u[7].g_v[3].u_cell.ra * \g_u[6].g_v[4].u_cell.rb (8x8 bits, signed)
+  add \c_in [95:80] (16 bits, signed)
+  add \g_u[5].g_v[6].u_cell.ra * \g_u[4].g_v[7].u_cell.rb (8x8 bits, signed)
+  add \c_in [159:144] (16 bits, signed)
+  add \g_u[7].g_v[4].u_cell.ra * \g_u[6].g_v[5].u_cell.rb (8x8 bits, signed)
+  add \g_u[5].g_v[2].u_cell.rc (16 bits, signed)
+  add \g_u[4].g_v[0].u_cell.ra * \g_u[3].g_v[1].u_cell.rb (8x8 bits, signed)
+  add \c_in [143:128] (16 bits, signed)
+  add \g_u[7].g_v[5].u_cell.ra * \g_u[6].g_v[6].u_cell.rb (8x8 bits, signed)
+  add \g_u[6].g_v[1].u_cell.rc (16 bits, signed)
+  add \a_in [47:40] * \g_u[4].g_v[0].u_cell.rb (8x8 bits, signed)
+  add \c_in [127:112] (16 bits, signed)
+  add \g_u[7].g_v[6].u_cell.ra * \g_u[6].g_v[7].u_cell.rb (8x8 bits, signed)
+  add \g_u[5].g_v[1].u_cell.rc (16 bits, signed)
+  add \a_in [39:32] * \g_u[3].g_v[0].u_cell.rb (8x8 bits, signed)
+  add \g_u[7].g_v[1].u_cell.rc (16 bits, signed)
+  add \a_in [55:48] * \g_u[5].g_v[0].u_cell.rb (8x8 bits, signed)
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~8864 debug messages>
+
+17. Executing OPT pass (performing simple optimizations).
+
+17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sa_hex.
+<suppressed ~17017 debug messages>
+
+17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sa_hex'.
+<suppressed ~13950 debug messages>
+Removed a total of 4650 cells.
+
+17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sa_hex..
+Removed 2598 unused cells and 8169 unused wires.
+<suppressed ~2599 debug messages>
+
+17.5. Finished fast OPT passes.
+
+18. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+19. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+19.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\sa_hex':
+  mapped 2048 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+20. Executing ABC pass (technology mapping using ABC).
+
+20.1. Extracting gate netlist of module `\sa_hex' to `<abc-temp-dir>/input.blif'..
+Extracted 36855 gates and 38905 wires to a netlist network with 2049 inputs and 2048 outputs.
+
+20.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /tmp/tmp.TlJs2pIVse/f.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.08 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/tmp/tmp.TlJs2pIVse/f.lib" has 290 cells (74 skipped: 62 seq; 0 tri-state; 12 no func; 0 dont_use).  Time =     0.12 sec
+ABC: Memory =   18.57 MB. Time =     0.12 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -o -D 10000 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 10000 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+20.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a31o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o32a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a32o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:       69
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:       96
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:       76
+ABC RESULTS:   sky130_fd_sc_hd__or2_0 cells:       88
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:      478
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:      361
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:      487
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:      502
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:      587
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:      360
+ABC RESULTS:   sky130_fd_sc_hd__xnor3_1 cells:      541
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:      321
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:      251
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:      213
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:      750
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:      296
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:      107
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:      735
+ABC RESULTS:   sky130_fd_sc_hd__xor3_1 cells:      813
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:     1085
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:     1350
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:     1438
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:     2064
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:     3100
+ABC RESULTS:   sky130_fd_sc_hd__maj3_1 cells:     2654
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:     5183
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:     3293
+ABC RESULTS:        internal signals:    34808
+ABC RESULTS:           input signals:     2049
+ABC RESULTS:          output signals:     2048
+Removing temp directory.
+
+21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sa_hex..
+Removed 0 unused cells and 10103 unused wires.
+<suppressed ~992 debug messages>
+
+22. Executing CHECK pass (checking for obvious problems).
+Checking module sa_hex...
+Found and reported 0 problems.
+
+23. Printing statistics.
+
+=== sa_hex ===
+
+   Number of wires:              27539
+   Number of wire bits:          29788
+   Number of public wires:         169
+   Number of public wire bits:    2418
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              29418
+     sky130_fd_sc_hd__a211oi_1       1
+     sky130_fd_sc_hd__a21boi_0     107
+     sky130_fd_sc_hd__a21o_1        96
+     sky130_fd_sc_hd__a21oi_1     1438
+     sky130_fd_sc_hd__a22o_1       213
+     sky130_fd_sc_hd__a22oi_1      502
+     sky130_fd_sc_hd__a31o_1         2
+     sky130_fd_sc_hd__a31oi_1      321
+     sky130_fd_sc_hd__a32o_1         1
+     sky130_fd_sc_hd__a32oi_1        4
+     sky130_fd_sc_hd__and2_0       478
+     sky130_fd_sc_hd__and3_1       735
+     sky130_fd_sc_hd__and3b_1        4
+     sky130_fd_sc_hd__and4_1       487
+     sky130_fd_sc_hd__clkinv_1     587
+     sky130_fd_sc_hd__dfxtp_1     2048
+     sky130_fd_sc_hd__maj3_1      2654
+     sky130_fd_sc_hd__mux2i_1        2
+     sky130_fd_sc_hd__nand2_1     3100
+     sky130_fd_sc_hd__nand2b_1     750
+     sky130_fd_sc_hd__nand3_1      360
+     sky130_fd_sc_hd__nand3b_1       7
+     sky130_fd_sc_hd__nand4_1      251
+     sky130_fd_sc_hd__nand4bb_1      1
+     sky130_fd_sc_hd__nor2_1      3293
+     sky130_fd_sc_hd__nor2b_1     1350
+     sky130_fd_sc_hd__nor3_1       361
+     sky130_fd_sc_hd__nor3b_1        5
+     sky130_fd_sc_hd__nor4_1        12
+     sky130_fd_sc_hd__nor4b_1        1
+     sky130_fd_sc_hd__nor4bb_1       1
+     sky130_fd_sc_hd__o21a_1        69
+     sky130_fd_sc_hd__o21ai_0     1085
+     sky130_fd_sc_hd__o21ba_1        8
+     sky130_fd_sc_hd__o21bai_1      76
+     sky130_fd_sc_hd__o22a_1         1
+     sky130_fd_sc_hd__o22ai_1        4
+     sky130_fd_sc_hd__o2bb2ai_1      1
+     sky130_fd_sc_hd__o31a_1         2
+     sky130_fd_sc_hd__o31ai_1        4
+     sky130_fd_sc_hd__o32a_1         2
+     sky130_fd_sc_hd__o41ai_1        1
+     sky130_fd_sc_hd__or2_0         88
+     sky130_fd_sc_hd__or3_1        296
+     sky130_fd_sc_hd__or3b_1         6
+     sky130_fd_sc_hd__or4_1          2
+     sky130_fd_sc_hd__xnor2_1     5183
+     sky130_fd_sc_hd__xnor3_1      541
+     sky130_fd_sc_hd__xor2_1      2064
+     sky130_fd_sc_hd__xor3_1       813
+
+   Chip area for module '\sa_hex': 244789.772800
+
+Renaming module sa_hex to mapped_top.
+
+24. Executing Verilog backend.
+Dumping module `\mapped_top'.
+
+Warnings: 26 unique messages, 234 total
+End of script. Logfile hash: 044c5a7fb5, CPU: user 6.77s system 0.09s, MEM: 178.68 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 49% 1x abc (6 sec), 12% 12x opt_expr (1 sec), ...

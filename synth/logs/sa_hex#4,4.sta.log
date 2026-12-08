@@ -1,0 +1,69 @@
+OpenROAD f12e2f474102bfb875eeee57fb610d7d7de17770 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0222] Reading LEF file: /home/turichips/tools/mm/root/envs/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0223]     Created 14 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /home/turichips/tools/mm/root/envs/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0222] Reading LEF file: /home/turichips/tools/mm/root/envs/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/turichips/tools/mm/root/envs/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 437 library cells
+[INFO ODB-0226] Finished LEF file:  /home/turichips/tools/mm/root/envs/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+== worst path (any start to any end: reg-to-reg, input-to-reg, reg-to-output, input-to-output)
+Startpoint: _14015_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _13882_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _14015_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.472    0.472 ^ _14015_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.202    0.675 ^ _09900_/X (sky130_fd_sc_hd__and2_0)
+   0.446    1.121 v _09903_/X (sky130_fd_sc_hd__xor3_1)
+   0.396    1.516 v _09912_/X (sky130_fd_sc_hd__maj3_1)
+   0.390    1.907 v _09935_/X (sky130_fd_sc_hd__maj3_1)
+   0.155    2.062 v _09956_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.249    2.312 ^ _09957_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.225    2.537 ^ _09959_/X (sky130_fd_sc_hd__xor2_1)
+   0.100    2.636 v _09961_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.174    2.811 v _09962_/X (sky130_fd_sc_hd__and2_0)
+   0.234    3.045 ^ _09995_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.136    3.181 v _10035_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.224    3.405 ^ _10075_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.115    3.520 v _10079_/Y (sky130_fd_sc_hd__nand2_1)
+   0.368    3.888 v _10118_/X (sky130_fd_sc_hd__maj3_1)
+   0.370    4.258 v _10152_/X (sky130_fd_sc_hd__maj3_1)
+   0.371    4.629 v _10184_/X (sky130_fd_sc_hd__maj3_1)
+   0.370    4.999 v _10215_/X (sky130_fd_sc_hd__maj3_1)
+   0.354    5.354 v _10255_/X (sky130_fd_sc_hd__maj3_1)
+   0.148    5.502 ^ _10256_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.052    5.554 v _10257_/Y (sky130_fd_sc_hd__nor2_1)
+   0.003    5.557 v _13882_/D (sky130_fd_sc_hd__dfxtp_1)
+            5.557   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock network delay (ideal)
+   0.000   10.000   clock reconvergence pessimism
+           10.000 ^ _13882_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.116    9.884   library setup time
+            9.884   data required time
+-----------------------------------------------------------
+            9.884   data required time
+           -5.557   data arrival time
+-----------------------------------------------------------
+            4.327   slack (MET)
+
+
+== worst register-to-register path
+max_delay/setup group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_13882_/D (sky130_fd_sc_hd__dfxtp_1)    9.884    5.557    4.327 (MET)
+
