@@ -1,0 +1,15 @@
+MUTANT cell-async-reset: killed
+MUTANT cell-negedge-clock: killed
+MUTANT cell-rc-uses-ra-rb: killed
+MUTANT cell-unsigned-b: killed
+MUTANT cell-reset-keeps-rc: killed
+MUTANT cell-reset-keeps-rb: killed
+MUTANT cell-sum-15bit: killed
+MUTANT lin-x-out-wrong-cell: killed
+MUTANT lin-c-flows-wrong: killed
+MUTANT lin-lane-swap: killed
+MUTANT hex-c-wrong-diagonal: killed
+MUTANT hex-a-exit-wrong-col: killed
+MUTANT hex-b-in-swapped: killed
+MUTANT hex-c-entry-lane: killed
+R1 mutation check: 14 mutants run, 0 hole(s)
