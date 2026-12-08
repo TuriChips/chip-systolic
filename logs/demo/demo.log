@@ -1,0 +1,14 @@
+commit: f8917ced114b87a981545afafd81cff386bb6e9b
+FIR  sa_linear #4: 80 samples, 4 taps [8, 24, 24, 8], schedule offset s=1, 165 edges simulated
+FIR  NumPy convolve and NumPy A@x agree with each other; chip vs NumPy: 0 differences of 80
+FIR  largest |y| = 4768 (fits 16 bits, no wrap); last result sampled at edge 162 (KL bound 2n+w = 164 plus s)
+BAND sa_hex #(4,4): n=8, A band p1=2 q1=3, B band p2=3 q2=2, D random in C's band, schedule offset s=0, 38 edges simulated
+BAND C = A@B + D: chip vs NumPy (int64, reduced mod 2^16): 0 differences of 44 band entries
+BAND c_out lanes at all 38 edges vs the spec 7.4 expectation (results on their edge, zero elsewhere): 0 differences
+BAND last result sampled at edge 26 (KL bound 3n+min(w1,w2) = 28 plus s)
+A rows:  [[9, 1, 0, 0, 0, 0, 0, 0], [-6, 3, -6, 0, 0, 0, 0, 0], [1, -10, -11, -6, 0, 0, 0, 0], [0, -6, 0, -10, 0, 0, 0, 0], [0, 0, 8, 3, -4, 3, 0, 0], [0, 0, 0, 3, -4, -11, 11, 0], [0, 0, 0, 0, -10, -9, 12, 11], [0, 0, 0, 0, 0, -9, -4, 1]]
+B rows:  [[1, 12, 3, 0, 0, 0, 0, 0], [3, 12, 8, -12, 0, 0, 0, 0], [0, -1, -10, -9, 6, 0, 0, 0], [0, 0, 10, -10, -6, -8, 0, 0], [0, 0, 0, -11, 10, -10, -6, 0], [0, 0, 0, 0, -4, -6, -7, -2], [0, 0, 0, 0, 0, -11, -12, 8], [0, 0, 0, 0, 0, 0, 8, -12]]
+C (NumPy, in band): [[-44, 72, -6, 9, 0, 0, 0, 0], [94, 59, 132, 41, -54, 0, 0, 0], [-82, -70, 51, 183, -106, -19, 0, 0], [68, -99, -124, 218, 1, 85, -19, 0], [0, -51, 19, -126, -84, 0, -64, 84], [0, 0, 101, -6, 56, -129, -44, 126], [0, 0, 0, 58, -35, 34, 34, -102], [0, 0, 0, 0, -27, 172, 46, 18]]
+DEMO PASS
+numpy 1.26.4
+DEMO PASS
