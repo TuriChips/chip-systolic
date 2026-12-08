@@ -1,5 +1,5 @@
 # Bump TOOLCHAIN_REF on purpose, never track main. Bump the @tag in .github/workflows/*.yml with it.
-TOOLCHAIN_REF ?= v0.10.2
+TOOLCHAIN_REF ?= v0.10.3
 # Selectable top (default: the chip top in rtl/top.v).
 TOP ?= systolic
 TC := .toolchain
