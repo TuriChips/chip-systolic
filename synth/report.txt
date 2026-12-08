@@ -1,0 +1,27 @@
+systolic synthesis, sky130_fd_sc_hd tt_025C_1v80, yosys 0.33, clock 10 ns, ideal wires. Toolchain v0.10.2 (Makefile pin); RTL = f8917ce.
+row             cells   flops  latch     area_um2  worst path: data arrival ns (slack)
+ips_cell          436      32      0  3941.280000  4.418 (slack 5.466 at 10 ns)
+sa_linear#4      1684      96      0 14854.246400  4.872 (slack 5.012 at 10 ns)
+sa_hex#4,4       7339     512      0 61256.249600  5.557 (slack 4.327 at 10 ns)
+systolic         9408     608      0 76888.742400  5.562 (slack 4.322 at 10 ns)
+sa_hex#8,8      29418    2048      0 244789.772800  5.885 (slack 3.999 at 10 ns)
+
+check -assert held on every row (no latches, no undriven or multiply driven nets).
+== warnings
+ips_cell: ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ips_cell: Warnings: 26 unique messages, 234 total
+sa_hex#4,4: ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+sa_hex#4,4: Warnings: 26 unique messages, 234 total
+sa_hex#8,8: ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+sa_hex#8,8: Warnings: 26 unique messages, 234 total
+sa_linear#4: ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+sa_linear#4: Warnings: 26 unique messages, 234 total
+systolic: ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+systolic: Warnings: 26 unique messages, 234 total
+
+== layout: full systolic die, OpenROAD (synth/layout.sh), UTIL 25, place density 0.45, clock 10 ns, post-route parasitics
+die 564.6 x 564.6 um (core 554.3 x 552.2 um); placed cell area 116195 um^2 = 38% of core (includes tap cells, clock tree and repair buffers; Yosys cell area was 76889 um^2).
+router DRC violations: 0; nets with fewer than 2 connections: 0.
+worst setup slack: 4.226 ns (data arrival 6.818 ns on a 10 ns clock, so about 6.8 ns reg-to-reg, gates plus wires).
+worst HOLD slack: -1.068 ns (NEGATIVE, not fixed: no hold repair was run). The layout does not meet hold, so no speed or clean-timing claim is made from it.
+layout render: synth/layout/layout.png (DEF/GDS are regenerated, not committed: 19 MB).
