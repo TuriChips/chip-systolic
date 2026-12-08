@@ -1,0 +1,8 @@
+make[1]: Entering directory '/home/turichips/tasks/titus/chip-systolic-7/build/at4_linear'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/home/turichips/tasks/titus/chip-systolic-7/build/at4_linear'
+NumPy version: 1.26.4
+generated at4lin in build/vec/at4lin
+AT4 linear vs NumPy (at4lin.vec): 506586 edges run, running total checks 360820, fails 0
+PASS: 360820 checks, 0 failures
+- tb/lib/lin_tb.svh:83: Verilog $finish

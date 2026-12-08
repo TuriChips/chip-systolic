@@ -1,0 +1,36 @@
+make[1]: Entering directory '/home/turichips/tasks/titus/chip-systolic-7/build/sa_hex'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/home/turichips/tasks/titus/chip-systolic-7/build/sa_hex'
+generated hex in build/vec/hex
+n  worst_last_sample_edge  bound(3n+min(w1,w2))
+1 7 7
+2 10 10
+3 13 13
+4 16 16
+5 19 19
+6 22 22
+7 25 25
+8 28 28
+9 31 31
+10 34 34
+11 37 37
+12 40 40
+13 43 43
+14 46 46
+15 49 49
+16 52 52
+17 55 55
+18 58 58
+19 61 61
+20 64 64
+21 67 67
+22 70 70
+23 73 73
+24 76 76
+AT3-hex violations: 0
+H1/AT2 KL Fig 4-3 (at2.vec): 30 edges run, running total checks 1530, fails 0
+H2 hex schedule (hex.vec): 18995 edges run, running total checks 970275, fails 0
+H3 pass-through (hex3.vec): 13502 edges run, running total checks 1658877, fails 0
+H4 reset mid-stream (hex4.vec): 13722 edges run, running total checks 2358699, fails 0
+PASS: 2358699 checks, 0 failures
+- tb/lib/hex_tb.svh:89: Verilog $finish

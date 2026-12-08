@@ -1,0 +1,8 @@
+R1 sa_linear W=1 seed=1: edges=100044 (reset edges 2047) checks=1769063 wiggles=49941 arbitrary-segments=419 scheduled=420 (checked ok 381, aborted by reset 39, results 4200) differences=0 -> PASS
+R1 sa_linear W=4 seed=1: edges=100217 (reset edges 1992) checks=4935165 wiggles=50358 arbitrary-segments=410 scheduled=399 (checked ok 365, aborted by reset 34, results 4212) differences=0 -> PASS
+R1 sa_linear W=8 seed=1: edges=100236 (reset edges 2013) checks=9148746 wiggles=50229 arbitrary-segments=420 scheduled=390 (checked ok 358, aborted by reset 32, results 4068) differences=0 -> PASS
+R1 sa_hex W1=1 W2=1 seed=1: edges=100013 (reset edges 2125) checks=2109811 wiggles=49929 arbitrary-segments=423 scheduled=436 (checked ok 401, aborted by reset 35, results 2867) differences=0 -> PASS
+R1 sa_hex W1=3 W2=5 seed=1: edges=100205 (reset edges 1997) checks=21097760 wiggles=50086 arbitrary-segments=440 scheduled=364 (checked ok 333, aborted by reset 31, results 11561) differences=0 -> PASS
+R1 sa_hex W1=5 W2=3 seed=1: edges=100199 (reset edges 2241) checks=21127442 wiggles=50209 arbitrary-segments=410 scheduled=487 (checked ok 447, aborted by reset 40, results 17019) differences=0 -> PASS
+R1 sa_hex W1=8 W2=8 seed=1: edges=100013 (reset edges 2152) checks=78162223 wiggles=49777 arbitrary-segments=415 scheduled=415 (checked ok 362, aborted by reset 53, results 22838) differences=0 -> PASS
+R1 SMOKE: PASS

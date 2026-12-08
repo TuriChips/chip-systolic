@@ -1,0 +1,7 @@
+make[1]: Entering directory '/home/turichips/tasks/titus/chip-systolic-7/build/ips_cell'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/home/turichips/tasks/titus/chip-systolic-7/build/ips_cell'
+generated cell in build/vec/cell
+100263 edges, 601575 checks, 0 failures
+PASS: C1, C2
+- tb/ips_cell/tb.sv:53: Verilog $finish

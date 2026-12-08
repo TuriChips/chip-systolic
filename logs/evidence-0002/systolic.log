@@ -1,0 +1,7 @@
+make[1]: Entering directory '/home/turichips/tasks/titus/chip-systolic-7/build/systolic'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/home/turichips/tasks/titus/chip-systolic-7/build/systolic'
+generated die in build/vec/die
+9387 edges, 610155 checks, 0 failures
+PASS: S1, 610155 checks
+- tb/systolic/tb.sv:76: Verilog $finish

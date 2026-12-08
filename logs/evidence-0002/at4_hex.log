@@ -1,0 +1,8 @@
+make[1]: Entering directory '/home/turichips/tasks/titus/chip-systolic-7/build/at4_hex'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/home/turichips/tasks/titus/chip-systolic-7/build/at4_hex'
+NumPy version: 1.26.4
+generated at4hex in build/vec/at4hex
+AT4 hex vs NumPy (at4hex.vec): 503160 edges run, running total checks 1304252, fails 0
+PASS: 1304252 checks, 0 failures
+- tb/lib/hex_tb.svh:89: Verilog $finish
