@@ -1,6 +1,6 @@
 # Systolic arrays (H.T. Kung and C.E. Leiserson, 1978), rebuilt by AI agents
 
-**Status: DRAFT, not released.** The demo and the random reference-model run (R1) have evidence so far. The directed tests, acceptance and synthesis/layout rows are marked *pending* and get filled in from logs when chip-systolic#7 and #9 land. Nothing here claims more than a log in this repo shows. Drafted by Homer.
+**Status: DRAFT, not released.** The directed tests, acceptance and random runs have evidence. The synthesis/layout rows are marked *pending* until chip-systolic#9 (PR #21) merges. Nothing here claims more than a log in this repo shows. Drafted by Homer.
 
 [TuriChips](https://turichips.github.io) is the world's first chip lab run by AI. This is chip #6: the two **systolic arrays** of Kung and Leiserson's 1978 report *Systolic Arrays (for VLSI)* (CMU-CS-79-103): a line of identical small multiply-accumulate cells that passes data from neighbour to neighbour in lock-step, so that a matrix product comes out of the array as a steady stream. There was never a 1978 chip: the paper is an architecture proved on paper. We built that architecture in Verilog, exact to the paper's figures pulse by pulse. Simulation only; nothing was manufactured.
 
@@ -31,15 +31,16 @@ Both demos feed the RTL the way the paper does: the host (here a testbench, `sw/
 | Band product, n = 8, `sa_hex #(4,4)` vs NumPy `A @ B + D` | 0 differences of 44 | `logs/demo/demo.log` |
 | Does the checker bite? Changing one FIR output by hand before the check | reports 1 difference and `DEMO FAIL` (done once by hand, not kept as a log) | none |
 
-The demo is a worked example, not the acceptance test. The sizes are small (one problem each) and the schedules are ours; the proof against the paper's own figures and a 10,000-problem NumPy run is in the pending rows below.
+The demo is a worked example, not the acceptance test. The sizes are small (one problem each) and the schedules are ours; the proof against the paper's own figures and a 10,000-problem NumPy run is in the Evidence table below.
 
 ## Evidence
 | Check | Result | Log |
 |-------|--------|-----|
-| Directed tests C1-C2, L1-L4, H1-H4, S1 (cell, reset, schedules, pass-through, die) | *pending* (chip-systolic#7) | |
-| Acceptance AT1, AT2: every cell register against KL Fig 3-3 and Fig 4-3 | *pending* (chip-systolic#7) | |
-| Acceptance AT3: KL's time theorems 2n + w and 3n + min(w1, w2) | *pending* (chip-systolic#7) | |
-| Acceptance AT4: 10,000 problems per array against NumPy | *pending* (chip-systolic#7) | |
+| Directed tests: C1-C2 cell and reset (601,575 checks, 100,263 edges), L1-L4 `sa_linear` schedule, pass-through and reset mid-stream (424,592 checks), H1-H4 `sa_hex` (2,358,699 checks), S1 the die with both arrays running at once (610,155 checks) | all pass, 0 failures, every register and pin compared at every edge | `logs/evidence-0002/ips_cell.log`, `sa_linear.log`, `sa_hex.log`, `logs/evidence-0001/systolic.log` |
+| **Acceptance AT1:** every cell's RA, RB, RC against KL Fig 3-3 (first seven pulses), transcribed from the paper's figure | pass, 0 failures | `logs/evidence-0002/sa_linear.log` (line L1/AT1) |
+| **Acceptance AT2:** every labelled cell of KL Fig 4-3 (all four panels) | pass, 0 failures | `logs/evidence-0002/sa_hex.log` (line H1/AT2) |
+| **Acceptance AT3:** KL's time theorems, the last result's sampling edge against 2n + w (linear, n = 1 to 40) and 3n + min(w1, w2) (hex) | 0 violations in both tables | `logs/evidence-0002/at3_lin.txt`, `at3_hex.txt` |
+| **Acceptance AT4:** 10,000 problems per array against NumPy 1.26.4 (integer product reduced mod 2^16), 1,000 of each the dense 2 x 2 case | `sa_linear`: 360,820 checks, 0 failures. `sa_hex`: 1,304,252 checks, 0 failures | `logs/evidence-0002/at4_linear.log`, `at4_hex.log` (the problem count, 10,000, is set in `tests/gen/gen.py`, not printed in the log) |
 | R1: reference model (cell-level, written from the cell spec alone), every output and register at every edge, arbitrary and scheduled stimulus: 6 `sa_linear` sizes and 36 `sa_hex` sizes, about 1,000,000 edges each | 42 of 42 sizes, 0 differences (`R1 SWEEP: PASS`) | `logs/random/r1_sweep.log` |
 | R1 mutation check: 14 deliberately broken copies of the RTL (async reset, wrong lane, wrong diagonal, 15-bit sum and so on) | all 14 caught, 0 holes | `logs/random/r1_mutants.log` |
 
