@@ -9,7 +9,7 @@ Status: **v1, in review** (chip-systolic#1, reviewer Beru). Normative once merge
 - **`sa_hex`**: the hexagonally connected array for band matrix × band matrix (KL p.5 Fig 2-2(c); §4, pp.9–13).
 - **`systolic`**: the die. Both arrays side by side at the paper's own example sizes, for synthesis and layout (D1).
 
-There was no 1978 chip. The paper describes an architecture and proves it on paper (KL p.26: systolic arrays "can be built in VLSI"). What we build is that architecture, exact to the paper's figures pulse by pulse, at a word width taken from the first systolic chip that Kung's group actually built (D2).
+There was no 1978 chip. The paper describes an architecture and proves it on paper (KL p.26: systolic arrays "can be built in VLSI"). What we build is that architecture, exact to the paper's figures pulse by pulse, at a word width taken from the PSC, the first programmable systolic chip Kung's group built (D2).
 
 **Primary sources** (read locally, never committed; sha256 of the copies read):
 - **KL**: H.T. Kung and C.E. Leiserson, *Systolic Arrays (for VLSI)*, Carnegie-Mellon University report **CMU-CS-79-103**, April 1979, "last revised December 1978", 31 pp. Title page: "In the forthcoming book *Introduction to VLSI Systems* by C.A. Mead and L.A. Conway". Copy: `eecs.harvard.edu/htk/static/files/1978-cmu-cs-report-kung-leiserson.pdf`, a scan with a poor OCR layer, so every figure was read from page images. sha256 `8206eac9…c29`. **Page numbers are the printed ones** (PDF page = printed + 1).
