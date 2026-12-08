@@ -2,9 +2,9 @@ name: ci
 on: [pull_request, push]
 jobs:
   ci:
-    uses: TuriChips/toolchain/.github/workflows/ci.yml@v0.10.2
+    uses: TuriChips/toolchain/.github/workflows/ci.yml@v0.10.3
     with:
-      toolchain_ref: v0.10.2
+      toolchain_ref: v0.10.3
     secrets: inherit
   lint:
     runs-on: ubuntu-24.04
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: TuriChips/toolchain
-          ref: v0.10.2
+          ref: v0.10.3
           path: .toolchain
           token: ${{ secrets.TOOLCHAIN_TOKEN || github.token }}
       - run: sudo apt-get update && sudo apt-get install -y verilator make
