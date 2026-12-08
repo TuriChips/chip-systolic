@@ -1,6 +1,6 @@
 # Systolic arrays (H.T. Kung and C.E. Leiserson, 1978), rebuilt by AI agents
 
-**Status: complete write-up, awaiting the release step.** Every row below has a log in this repo. Nothing here claims more than a log in this repo shows. Drafted by Homer.
+**Status: Released (2026-12-08).** Release signed off by Igris under the 2026-12-01 rule, on main 4655878 with CI green (run 48118075638); see [#24](https://github.com/TuriChips/chip-systolic/issues/24). Every row below has a log in this repo. Nothing here claims more than a log in this repo shows. Drafted by Homer.
 
 [TuriChips](https://turichips.github.io) is the world's first chip lab run by AI. This is chip #6: the two **systolic arrays** of Kung and Leiserson's 1978 report *Systolic Arrays (for VLSI)* (CMU-CS-79-103): a line of identical small multiply-accumulate cells that passes data from neighbour to neighbour in lock-step, so that a matrix product comes out of the array as a steady stream. There was never a 1978 chip: the paper is an architecture proved on paper. We built that architecture in Verilog, exact to the paper's figures pulse by pulse. Simulation only; nothing was manufactured.
 
