@@ -39,7 +39,7 @@ module tb;
   initial begin
     fails = 0; total_checks = 0;
     curfile = "S1 die (die.vec)";
-    void'($system("python3 -I tests/gen/gen.py die build/vec/die"));
+    if ($system("python3 -I tests/gen/gen.py die build/vec/die") != 0) begin fails++; $display("FAIL: vector generator failed"); $finish; end
     fd = $fopen("build/vec/die/die.vec", "r");
     if (fd == 0) begin $display("FAIL cannot open vector file"); $finish; end
     nlines = 0;

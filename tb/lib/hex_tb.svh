@@ -81,7 +81,7 @@ module tb;
 
   initial begin
     fails = 0; total_checks = 0;
-    void'($system({"python3 -I tests/gen/gen.py ", `GEN_SET, " ", `VEC_DIR}));
+    if ($system({"python3 -I tests/gen/gen.py ", `GEN_SET, " ", `VEC_DIR}) != 0) begin fails++; $display("FAIL: vector generator failed"); $finish; end
     `RUN_ALL
     if (total_checks < `MIN_CHECKS) begin fails++; $display("FAIL: only %0d checks ran, expected >= %0d", total_checks, `MIN_CHECKS); end
     if (fails == 0) $display("PASS: %0d checks, 0 failures", total_checks);

@@ -13,6 +13,7 @@ A line starting with '#' is a comment the testbench prints (problem headers). Ed
 """
 import os
 import random
+import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -423,6 +424,7 @@ def gen_at2(outdir):
                 m = i - j + p1 + W2 - 1 - q2
                 f.write(f"{t - 1} {m} {final(i, j)} c{i}{j}\n")
                 assert P.c(i, j) == w16(final(i, j))
+                assert P.exit[(i, j)] == (m, t - 1), f"leaving label c{i}{j} not at lane {m} after pulse {t-1}"
     o.close()
 
 
@@ -575,7 +577,8 @@ def gen_die(outdir):
 
 if __name__ == "__main__":
     which, outdir = sys.argv[1], sys.argv[2]
-    os.makedirs(outdir, exist_ok=True)
+    shutil.rmtree(outdir, ignore_errors=True)   # never leave stale vectors from an earlier run
+    os.makedirs(outdir)
     {"lin": gen_lin, "hex": gen_hex, "cell": gen_cell, "die": gen_die,
      "at4lin": lambda d: gen_at4(d, "lin"), "at4hex": lambda d: gen_at4(d, "hex")}[which](outdir)
     print("generated", which, "in", outdir)

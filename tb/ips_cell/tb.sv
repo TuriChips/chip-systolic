@@ -14,10 +14,11 @@ module tb;
   wire signed [15:0] co;
   ips_cell dut (.clk(clk), .rst(rst), .a_in(a), .b_in(b), .c_in(c), .a_out(ao), .b_out(bo), .c_out(co));
   integer n, nlines;
+  reg [7:0] pra, prb; reg [15:0] prc;
   task automatic main;
     fails = 0; total_checks = 0;
     curfile = "C1/C2 (cell.vec)";
-    void'($system("python3 -I tests/gen/gen.py cell build/vec/cell"));
+    if ($system("python3 -I tests/gen/gen.py cell build/vec/cell") != 0) begin fails++; $display("FAIL: vector generator failed"); $finish; end
     fd = $fopen("build/vec/cell/cell.vec", "r");
     if (fd == 0) begin $display("FAIL cannot open vector file"); $finish; end
     nlines = 0;
@@ -25,10 +26,19 @@ module tb;
     while (n > 0) begin
       split_line(line);
       rst = tok[0][0]; a = tok[1][7:0]; b = tok[2][7:0]; c = tok[3][15:0];
-      #5 clk = 1; #1;
+      // spec 2, 5: inputs (rst included) act only at the rising edge. Registers must hold until clk rises.
+      #1;
+      if (nlines > 0) begin
+        if (ao !== pra) fail("RA changed before edge (async rst?)", nlines, pra, ao);
+        if (bo !== prb) fail("RB changed before edge (async rst?)", nlines, prb, bo);
+        if (co !== prc) fail("RC changed before edge (async rst?)", nlines, prc, co);
+        total_checks += 3;
+      end
+      #4 clk = 1; #1;
       if (ao !== tok[4][7:0])  fail("RA", nlines, tok[4], ao);
       if (bo !== tok[5][7:0])  fail("RB", nlines, tok[5], bo);
       if (co !== tok[6][15:0]) fail("RC", nlines, tok[6], co);
+      pra = tok[4][7:0]; prb = tok[5][7:0]; prc = tok[6][15:0];
       #4 clk = 0;
       total_checks += 3; nlines++;
     n = $fgets(line, fd);
